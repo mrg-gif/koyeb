@@ -49,6 +49,7 @@ RUN cd /app/ComfyUI/custom_nodes && \
     git clone --depth 1 https://github.com/olduvai-jp/ComfyUI-S3-IO && \
     git clone --depth 1 https://github.com/PlagueKind/ComfyUI-PlagueKind-Nodes && \
     git clone --depth 1 https://github.com/darksidewalker/ComfyUI-DaSiWa-Nodes && \
+    git clone --depth 1 https://github.com/jplenio/Plenio-Music-Production-System && \
     git clone --depth 1 https://github.com/bbaudio-2025/Comfyui-MMH3-UltimateUpscale && \
     wget -q https://github.com/NikoDemon80/ComfyUI-H3-Motion-Context/archive/refs/tags/v0.3.1.zip && \
     unzip -q v0.3.1.zip && \
