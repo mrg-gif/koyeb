@@ -19,11 +19,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     git curl wget aria2 unzip libgl1 libglib2.0-0 cuda-compat-13-0 \
     && rm -rf /var/lib/apt/lists/*
 
-# cloudflared for the quick tunnel (bypasses Koyeb's proxy — see start.sh)
-RUN curl -fsSL -o /usr/local/bin/cloudflared \
-    https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 \
-    && chmod +x /usr/local/bin/cloudflared
-
 WORKDIR /app
 RUN git clone --depth 1 https://github.com/comfyanonymous/ComfyUI
 
