@@ -53,7 +53,8 @@ RUN cd /app/ComfyUI/custom_nodes && \
 RUN for f in /app/ComfyUI/custom_nodes/*/requirements.txt; do \
       [ -e "$f" ] && pip install --no-cache-dir -r "$f"; done; true
 
-RUN python3 -c "import urllib.request,zipfile,io;r=urllib.request.Request('https://app.melloai.art/pods/packs/ComfyUI-HyperFlowInfinity-4ffced62e105.zip',headers={'User-Agent':'mello-pod-sync/1'});zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(r).read())).extractall('/ComfyUI/custom_nodes')"
+RUN python3 -c "import urllib.request,zipfile,io;r=urllib.request.Request('https://app.melloai.art/pods/packs/ComfyUI-HyperFlowInfinity-4ffced62e105.zip',headers={'User-Agent':'mello-pod-sync/1'});zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(r).read())).extractall('/app/ComfyUI/custom_nodes')" \
+ && test -f /app/ComfyUI/custom_nodes/ComfyUI-HyperFlowInfinity/__init__.py
 
 # ComfyUI master sometimes expects a newer frontend than requirements.txt pins
 RUN pip install --no-cache-dir "comfyui-frontend-package>=1.53.6" huggingface_hub
