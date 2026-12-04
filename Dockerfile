@@ -53,8 +53,10 @@ RUN cd /app/ComfyUI/custom_nodes && \
 RUN for f in /app/ComfyUI/custom_nodes/*/requirements.txt; do \
       [ -e "$f" ] && pip install --no-cache-dir -r "$f"; done; true
 
-RUN python3 -c "import urllib.request,zipfile,io;r=urllib.request.Request('https://app.melloai.art/pods/packs/ComfyUI-HyperFlowInfinity-4ffced62e105.zip',headers={'User-Agent':'mello-pod-sync/1'});zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(r).read())).extractall('/app/ComfyUI/custom_nodes')" \
- && test -f /app/ComfyUI/custom_nodes/ComfyUI-HyperFlowInfinity/__init__.py
+RUN test "$(git -C /app/ComfyUI log -1 --format=%cd --date=format:%Y%m%d)" -ge 20261009 && grep -q ref_video_audios /app/ComfyUI/comfy_extras/nodes_minimax_h3.py
+RUN git init -q /app/ComfyUI/custom_nodes/ComfyUI-Hyperflow && git -C /app/ComfyUI/custom_nodes/ComfyUI-Hyperflow fetch -q --depth 1 https://github.com/Saganaki22/ComfyUI-Hyperflow 6ec22a6910c9035c6bbbc04296d8f19f7d61db36 && git -C /app/ComfyUI/custom_nodes/ComfyUI-Hyperflow checkout -q FETCH_HEAD && test "$(git -C /app/ComfyUI/custom_nodes/ComfyUI-Hyperflow rev-parse HEAD)" = 6ec22a6910c9035c6bbbc04296d8f19f7d61db36 && test -f /app/ComfyUI/custom_nodes/ComfyUI-Hyperflow/hyperflow_h3/nodes.py
+RUN mkdir -p /app/ComfyUI/models/hyperflow && wget -q -O /app/ComfyUI/models/hyperflow/custom_node_hyperflow_8step_v1.0_comfyui_pruned.safetensors https://huggingface.co/drbaph/Hyperflow-Comfyui/resolve/main/custom_node_hyperflow_8step_v1.0_comfyui_pruned.safetensors && test "$(stat -c %s /app/ComfyUI/models/hyperflow/custom_node_hyperflow_8step_v1.0_comfyui_pruned.safetensors)" = 3912284536
+RUN wget -q -U mello-pod-sync/1 -O /tmp/hfi.zip https://app.melloai.art/pods/packs/ComfyUI-HyperFlowInfinity-c04e1e36273b.zip && rm -rf /app/ComfyUI/custom_nodes/ComfyUI-HyperFlowInfinity && unzip -q -o /tmp/hfi.zip -d /app/ComfyUI/custom_nodes && rm /tmp/hfi.zip && grep -q HyperFlowInfinityRefVideo /app/ComfyUI/custom_nodes/ComfyUI-HyperFlowInfinity/section.py
 
 # ComfyUI master sometimes expects a newer frontend than requirements.txt pins
 RUN pip install --no-cache-dir "comfyui-frontend-package>=1.53.6" huggingface_hub
